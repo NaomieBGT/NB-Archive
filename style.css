@@ -126,3 +126,13 @@ footer .wrap { padding-top: 40px; padding-bottom: 40px; font-size: 13px; line-he
 .story { max-width: 820px; margin: 0 auto; padding-top: 72px; display: flex; flex-direction: column; gap: 18px; }
 .story h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 44px); }
 .story p { font-family: var(--serif); font-size: 21px; line-height: 1.6; color: #2B2722; }
+
+/* Never crop artworks */
+.grid img, .r45, .r54 { aspect-ratio: auto; height: auto; }
+.grid { align-items: start; }
+.grid.single { grid-template-columns: minmax(0, 480px); }
+.big img, .big img.contain { width: 100%; height: auto; aspect-ratio: auto; max-height: 82vh; object-fit: contain; background: var(--sand); }
+.frame img { aspect-ratio: auto; height: auto; }
+.offset { padding-top: 0; }
+@media (min-width: 900px) { .works .grid { display: block; columns: 3; column-gap: 40px; } .works .grid figure { break-inside: avoid; margin-bottom: 48px; } }
+@media (max-width: 720px) { .big img { max-height: none; } }
